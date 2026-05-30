@@ -1,12 +1,10 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Shield,
   Lock,
   Globe,
-  Smartphone,
   Monitor,
-  Clock,
   LogOut,
   AlertTriangle,
   CheckCircle2,
@@ -14,7 +12,6 @@ import {
   History,
   MapPin,
   Laptop,
-  X,
   Fingerprint,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";

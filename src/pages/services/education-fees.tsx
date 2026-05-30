@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { GraduationCap, ArrowLeft, Zap, Search, BookOpen, Users, Library, CheckCircle2, Building2, Bus, FileText } from "lucide-react";
+import { GraduationCap, ArrowLeft, Zap, BookOpen, Library, Building2, Bus, FileText } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 const institutions = [
@@ -15,7 +16,7 @@ const institutions = [
 
 const feeTypes = ["Tuition Fee", "Exam Fee", "Hostel Fee", "Library Fee", "Transport Fee", "Other"];
 
-const feeIcons: Record<string, any> = {
+const feeIcons: Record<string, LucideIcon> = {
   "Tuition Fee": BookOpen,
   "Exam Fee": GraduationCap,
   "Hostel Fee": Building2,

@@ -87,12 +87,12 @@ export const mockComplaints: Complaint[] = [
 ];
 
 export const mockSettlements: Settlement[] = [
-  { id: '1', date: '2026-05-29', amount: 45890, commission: 1606.15, status: 'processed', provider: 'RAZORPAY', txnCount: 12 },
-  { id: '2', date: '2026-05-28', amount: 32500, commission: 812.5, status: 'processed', provider: 'PAYULOG', txnCount: 8 },
-  { id: '3', date: '2026-05-27', amount: 15000, commission: 250.5, status: 'pending', provider: 'RAZORPAYCROWPEFAST', txnCount: 5 },
-  { id: '4', date: '2026-05-26', amount: 67000, commission: 2345, status: 'processed', provider: 'RAZORPAY', txnCount: 15 },
-  { id: '5', date: '2026-05-25', amount: 22100, commission: 552.5, status: 'failed', provider: 'PAYULOG', txnCount: 7 },
-  { id: '6', date: '2026-05-24', amount: 8910, commission: 148.8, status: 'processed', provider: 'RAZORPAYCROWPEFAST', txnCount: 4 },
+  { id: '1', date: '2026-05-29', amount: 45890, commission: 1606.15, status: 'settled', type: 'credit', provider: 'RAZORPAY', txnCount: 12 },
+  { id: '2', date: '2026-05-28', amount: 32500, commission: 812.5, status: 'settled', type: 'credit', provider: 'PAYULOG', txnCount: 8 },
+  { id: '3', date: '2026-05-27', amount: 15000, commission: 250.5, status: 'pending', type: 'credit', provider: 'RAZORPAYCROWPEFAST', txnCount: 5 },
+  { id: '4', date: '2026-05-26', amount: 67000, commission: 2345, status: 'settled', type: 'credit', provider: 'RAZORPAY', txnCount: 15 },
+  { id: '5', date: '2026-05-25', amount: 22100, commission: 552.5, status: 'failed', type: 'credit', provider: 'PAYULOG', txnCount: 7 },
+  { id: '6', date: '2026-05-24', amount: 8910, commission: 148.8, status: 'settled', type: 'credit', provider: 'RAZORPAYCROWPEFAST', txnCount: 4 },
 ];
 
 export const mockNotifications: Notification[] = [
@@ -149,7 +149,7 @@ export const mockWalletBalance = {
 
 export const mockWalletStatement = {
   transactions: [
-    { id: '1', description: 'Add Money via RAZORPAY', service: 'Payment Gateway', date: '29 May 2026', amount: 5000, type: 'credit' as const, status: 'success' },
+    { id: '1', description: 'Add Money via RAZORPAY', service: 'Payment Portal', date: '29 May 2026', amount: 5000, type: 'credit' as const, status: 'success' },
     { id: '2', description: 'Wallet Transfer to Priya', service: 'Transfer', date: '29 May 2026', amount: 2500, type: 'debit' as const, status: 'success' },
     { id: '3', description: 'BBPS - Electricity Bill', service: 'Bill Payment', date: '28 May 2026', amount: 2340, type: 'debit' as const, status: 'pending' },
     { id: '4', description: 'AEPS Withdrawal', service: 'AEPS', date: '28 May 2026', amount: 3000, type: 'debit' as const, status: 'success' },

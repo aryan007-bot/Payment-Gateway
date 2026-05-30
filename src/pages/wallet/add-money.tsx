@@ -243,9 +243,9 @@ export default function AddMoneyPage() {
               <CardHeader>
                 <CardTitle className="text-white flex items-center gap-2">
                   <Shield className="h-5 w-5 text-indigo-400" />
-                  Select Payment Gateway
+                  Select Payment Portal
                 </CardTitle>
-                <CardDescription>Choose your preferred payment gateway</CardDescription>
+                <CardDescription>Choose your preferred payment portal</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">

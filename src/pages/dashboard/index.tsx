@@ -1,13 +1,10 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  TrendingUp,
-  TrendingDown,
   Wallet,
   DollarSign,
   Activity,
   Clock,
-  AlertTriangle,
   MessageSquare,
   Search,
   ArrowUpRight,
@@ -20,14 +17,10 @@ import {
   ChevronLeft,
   ChevronRight,
   BarChart3,
-  Users,
   CheckCircle2,
   XCircle,
-  ArrowRight,
   Smartphone,
-  CreditCard,
   Receipt,
-  Landmark,
 } from "lucide-react";
 import {
   AreaChart,
@@ -48,11 +41,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Avatar } from "@/components/ui/avatar";
 import { AnimatedCounter } from "@/components/shared/animated-counter";
 import { cn } from "@/lib/utils";
 import { mockTransactions, staticAnalytics } from "@/mock/data";
-import type { Transaction } from "@/types";
+
 
 const statCards = [
   {
@@ -240,7 +232,7 @@ export default function DashboardPage() {
         transition={{ delay: 0.05 }}
         className="grid grid-cols-2 md:grid-cols-4 gap-3"
       >
-        {todayStats.map((stat, i) => (
+        {todayStats.map((stat) => (
           <div key={stat.label} className="glass rounded-xl p-3 md:p-4 glow-card">
             <div className="flex items-center gap-2">
               {stat.active && (

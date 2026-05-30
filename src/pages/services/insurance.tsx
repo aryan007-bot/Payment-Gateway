@@ -1,21 +1,13 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Shield, ArrowLeft, Zap, CheckCircle2, CalendarDays, HeartPulse, Building2, Car, Globe } from "lucide-react";
+import { Shield, ArrowLeft, Zap, CalendarDays, Building2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const insurers = ["LIC", "HDFC Life", "ICICI Prudential", "SBI Life", "Max Life", "Tata AIA"];
 const insuranceTypes = ["Life Insurance", "Health Insurance", "Motor Insurance", "Travel Insurance"];
-
-const typeIcons: Record<string, any> = {
-  "Life Insurance": Shield,
-  "Health Insurance": HeartPulse,
-  "Motor Insurance": Car,
-  "Travel Insurance": Globe,
-};
 
 export default function InsurancePage() {
   const navigate = useNavigate();

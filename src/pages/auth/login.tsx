@@ -31,7 +31,7 @@ const heroStats = [
   { value: "\u20B9250Cr+", label: "Processed", icon: ShieldCheck },
 ]
 
-export function LoginPage() {
+export default function LoginPage() {
   const navigate = useNavigate()
   const { login, isAuthLoading } = useAuthStore()
   const [showPassword, setShowPassword] = useState(false)

@@ -1,21 +1,17 @@
 import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Camera,
   Upload,
-  Scan,
   Smartphone,
-  CreditCard,
   CheckCircle2,
   X,
   Image as ImageIcon,
-  Lightbulb,
   Shield,
   QrCodeIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 const supportedApps = [

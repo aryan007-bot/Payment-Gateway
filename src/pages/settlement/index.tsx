@@ -9,16 +9,15 @@ import {
   Wallet,
   Percent,
   ArrowUpRight,
-  ArrowDownRight,
   PiggyBank,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { AnimatedCounter } from "@/components/shared/animated-counter";
 import { cn } from "@/lib/utils";
+import type { Settlement } from "@/types";
 import { mockSettlements } from "@/mock/data";
 
 export default function SettlementPage() {
@@ -26,25 +25,19 @@ export default function SettlementPage() {
   const [page, setPage] = useState(1);
   const perPage = 10;
 
-  const settlements = mockSettlements || [
-    { id: "STL-001", date: "28 May 2026", amount: 45230, commission: 905, status: "settled", type: "credit", provider: "RAZORPAY" },
-    { id: "STL-002", date: "27 May 2026", amount: 32100, commission: 642, status: "settled", type: "credit", provider: "PAYULOG" },
-    { id: "STL-003", date: "26 May 2026", amount: 18750, commission: 375, status: "settled", type: "credit", provider: "RAZORPAY" },
-    { id: "STL-004", date: "25 May 2026", amount: 56100, commission: 1122, status: "pending", type: "credit", provider: "RAZORPAY" },
-    { id: "STL-005", date: "24 May 2026", amount: 2840, commission: 57, status: "settled", type: "debit", provider: "PAYULOG" },
-  ];
+  const settlements: Settlement[] = mockSettlements;
 
   const filtered = settlements.filter(
-    (s: any) => s.id.toLowerCase().includes(search.toLowerCase()) || s.provider.toLowerCase().includes(search.toLowerCase())
+    (s: Settlement) => s.id.toLowerCase().includes(search.toLowerCase()) || s.provider.toLowerCase().includes(search.toLowerCase())
   );
 
   const totalSettled = useMemo(
-    () => filtered.filter((s: any) => s.status === "settled").reduce((sum: number, s: any) => sum + s.amount, 0),
+    () => filtered.filter((s: Settlement) => s.status === "settled").reduce((sum: number, s: Settlement) => sum + s.amount, 0),
     [filtered]
   );
 
   const totalCommission = useMemo(
-    () => filtered.reduce((sum: number, s: any) => sum + s.commission, 0),
+    () => filtered.reduce((sum: number, s: Settlement) => sum + s.commission, 0),
     [filtered]
   );
 
@@ -70,7 +63,7 @@ export default function SettlementPage() {
         {[
           { label: "Total Settled", value: totalSettled, prefix: "₹", icon: Banknote, color: "text-emerald-400", change: "+8.3%" },
           { label: "Total Commission", value: totalCommission, prefix: "₹", icon: Percent, color: "text-indigo-400", change: "+12.1%" },
-          { label: "Pending", value: settlements.filter((s: any) => s.status === "pending").length, icon: FileText, color: "text-amber-400", change: "-2" },
+          { label: "Pending", value: settlements.filter((s: Settlement) => s.status === "pending").length, icon: FileText, color: "text-amber-400", change: "-2" },
           { label: "Earnings Wallet", value: 38750, prefix: "₹", icon: Wallet, color: "text-purple-400", change: "+₹3,250" },
         ].map((metric, i) => (
           <motion.div
@@ -140,7 +133,7 @@ export default function SettlementPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {paginated.map((stl: any, i: number) => (
+                    {paginated.map((stl: Settlement, i: number) => (
                       <motion.tr
                         key={stl.id}
                         initial={{ opacity: 0, x: -10 }}

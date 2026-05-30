@@ -81,7 +81,8 @@ export interface Settlement {
   date: string;
   amount: number;
   commission: number;
-  status: 'processed' | 'pending' | 'failed';
+  status: 'settled' | 'processed' | 'pending' | 'failed';
+  type: 'credit' | 'debit';
   provider: string;
   txnCount: number;
 }

@@ -3,9 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Fingerprint,
   Usb,
-  AlertTriangle,
   CheckCircle2,
-  RefreshCw,
   Power,
   Plug,
   Activity,

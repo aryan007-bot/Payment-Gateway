@@ -5,7 +5,6 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { CommandPalette } from "@/components/shared/command-palette"
 import { ChatBot } from "@/components/shared/chat-bot"
-import { ApiStatus } from "@/components/shared/api-status"
 import { useThemeStore } from "@/store"
 
 export function MainLayout() {

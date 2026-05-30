@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Smartphone, Search, Zap, CheckCircle2, ArrowLeft, Signal, Wifi } from "lucide-react";
+import { motion } from "framer-motion";
+import { Smartphone, Zap, CheckCircle2, ArrowLeft, Signal, Wifi } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 const operators = ["Airtel", "Jio", "VI", "BSNL"];
@@ -16,7 +16,7 @@ const plans = [
   { name: "₹1799", data: "2.5GB/day", validity: "365 days", desc: "Unlimited calls + 100 SMS/day" },
 ];
 
-const operatorIcons: Record<string, any> = {
+const operatorIcons: Record<string, LucideIcon> = {
   Airtel: Signal,
   Jio: Wifi,
   VI: Smartphone,

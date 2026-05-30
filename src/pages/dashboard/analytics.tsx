@@ -7,8 +7,6 @@ import {
   PieChart,
   Activity,
   Download,
-  Calendar,
-  Filter,
 } from "lucide-react";
 import {
   AreaChart,
@@ -24,18 +22,14 @@ import {
   Tooltip,
   ResponsiveContainer,
   Legend,
-  LineChart,
-  Line,
 } from "recharts";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { AnimatedCounter } from "@/components/shared/animated-counter";
 import { cn } from "@/lib/utils";
 import { staticAnalytics } from "@/mock/data";
 
-const PIE_COLORS = ["#10b981", "#ef4444", "#f59e0b", "#6366f1", "#ec4899"];
 const PROVIDER_COLORS = ["#6366f1", "#f59e0b", "#10b981"];
 
 export default function AnalyticsPage() {

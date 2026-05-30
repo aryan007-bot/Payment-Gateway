@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Banknote, ArrowLeft, Zap, CheckCircle2, Landmark, PiggyBank, Car, GraduationCap } from "lucide-react";
+import { Banknote, ArrowLeft, Zap, Landmark, PiggyBank, Car, GraduationCap } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const lenders = ["SBI", "HDFC", "ICICI", "Axis", "Bajaj Finserv", "Tata Capital"];
 const loanTypes = ["Personal Loan", "Home Loan", "Vehicle Loan", "Business Loan", "Education Loan"];
 
-const loanIcons: Record<string, any> = {
+const loanIcons: Record<string, LucideIcon> = {
   "Personal Loan": Banknote,
   "Home Loan": Landmark,
   "Vehicle Loan": Car,

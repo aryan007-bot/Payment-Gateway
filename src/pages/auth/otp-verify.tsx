@@ -4,7 +4,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { ArrowLeft, Smartphone, ShieldCheck, Clock, AlertCircle, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, Smartphone, ShieldCheck, AlertCircle, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -31,10 +31,8 @@ export default function OtpVerifyPage() {
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   const {
-    register,
     handleSubmit,
     setValue,
-    formState: { errors },
   } = useForm<OtpFormData>({
     resolver: zodResolver(otpSchema),
   });
@@ -44,7 +42,10 @@ export default function OtpVerifyPage() {
       const interval = setInterval(() => setTimer((t) => t - 1), 1000);
       return () => clearInterval(interval);
     }
-    setCanResend(true);
+    if (timer === 0) {
+      const id = setTimeout(() => setCanResend(true), 0);
+      return () => clearTimeout(id);
+    }
   }, [timer]);
 
   const handleOtpChange = useCallback(

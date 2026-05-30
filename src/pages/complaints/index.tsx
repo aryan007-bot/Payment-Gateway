@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  MessageSquare,
   AlertTriangle,
   CheckCircle2,
   Clock,
@@ -10,12 +9,12 @@ import {
   CalendarDays,
   User,
   Flame,
-  Archive,
   ArrowDown,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
@@ -69,7 +68,7 @@ export default function ComplaintsPage() {
     setNewComplaint({ title: "", description: "", category: "Transaction", priority: "medium" });
   };
 
-  const priorityConfig: Record<string, { color: string; label: string; icon: any }> = {
+  const priorityConfig: Record<string, { color: string; label: string; icon: LucideIcon }> = {
     high: { color: "text-red-400 bg-red-500/10 border-red-500/30", label: "High", icon: Flame },
     medium: { color: "text-amber-400 bg-amber-500/10 border-amber-500/30", label: "Medium", icon: AlertTriangle },
     low: { color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/30", label: "Low", icon: ArrowDown },

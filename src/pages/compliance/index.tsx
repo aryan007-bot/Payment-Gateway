@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Shield,
   CheckCircle2,
   AlertCircle,
   XCircle,
@@ -13,7 +12,6 @@ import {
   Trash2,
   Plus,
   MapPin,
-  Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,7 +31,6 @@ const INDIAN_STATES = [
 ];
 
 export default function CompliancePage() {
-  const [activeTab, setActiveTab] = useState("gst");
   const [firmName, setFirmName] = useState("");
   const [state, setState] = useState("");
   const [gstNumber, setGstNumber] = useState("");
@@ -99,7 +96,7 @@ export default function CompliancePage() {
         <p className="text-muted-foreground mt-1">Manage your compliance documents and verifications</p>
       </motion.div>
 
-      <Tabs defaultValue="gst" onValueChange={setActiveTab} className="space-y-4">
+      <Tabs defaultValue="gst" className="space-y-4">
         <TabsList className="bg-muted border border-border">
           <TabsTrigger value="gst" className="text-muted-foreground data-[state=active]:text-card-foreground data-[state=active]:bg-card">
             <Building2 className="h-4 w-4 mr-2" />
@@ -313,7 +310,7 @@ export default function CompliancePage() {
                 <div
                   onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
                   onDragLeave={() => setIsDragging(false)}
-                  onDrop={(e) => { e.preventDefault(); setIsDragging(false); handleFileUpload(e as any); }}
+                  onDrop={(e: React.DragEvent<HTMLDivElement>) => { e.preventDefault(); setIsDragging(false); const file = e.dataTransfer.files?.[0]; if (!file) return; setDocError(""); if (file.size > 2 * 1024 * 1024) { setDocError("File size must be less than 2MB"); return; } const ext = file.name.split(".").pop()?.toLowerCase(); if (!["pdf", "jpg", "jpeg", "png"].includes(ext || "")) { setDocError("Only PDF, JPG, PNG files are allowed"); return; } setDocuments([...documents, { name: file.name, size: file.size, type: file.type }]); }}
                   className={cn(
                     "flex flex-col items-center justify-center p-8 rounded-xl border-2 border-dashed transition-all cursor-pointer",
                     isDragging

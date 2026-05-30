@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Car, ArrowLeft, Zap, CheckCircle2, Fuel, Route } from "lucide-react";
+import { Car, ArrowLeft, Zap, Fuel, Route } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 const providers = ["Indian Oil", "BPCL", "HPCL", "Park+", "FASTag"];

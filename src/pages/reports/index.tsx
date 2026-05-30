@@ -3,11 +3,9 @@ import { motion } from "framer-motion";
 import {
   Download,
   CalendarDays,
-  TrendingUp,
   TrendingDown,
   ArrowUpDown,
   Search,
-  BarChart3,
   PieChart,
   Banknote,
   Percent,
@@ -52,7 +50,6 @@ export default function ReportsPage() {
   );
   const netFlow = totalCredit - totalDebit;
   const successCount = filtered.filter((t: Transaction) => t.status === "success").length;
-  const failedCount = filtered.filter((t: Transaction) => t.status === "failed").length;
   const successRate = filtered.length ? (successCount / filtered.length) * 100 : 0;
 
   const totalPages = Math.ceil(filtered.length / perPage);
